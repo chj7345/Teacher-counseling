@@ -1,0 +1,6 @@
+{
+  "name": "교사 위로 상담소",
+  "description": "지치고 상처받은 선생님들의 마음을 따뜻하게 위로하고, 학부모 민원 및 학생 생활 지도 스트레스를 풀어주는 AI 공감 상담소",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

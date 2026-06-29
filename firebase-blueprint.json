@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Wish": {
+      "title": "Wish",
+      "description": "익명 소망의 칠판에 남겨지는 교사들의 소망과 고민 글",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "likes": { "type": "integer" }
+      },
+      "required": ["content", "createdAt", "likes"]
+    },
+    "Letter": {
+      "title": "Letter",
+      "description": "선생님이 저장한 맞춤형 위로 편지와 처방전",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "letter": { "type": "string" },
+        "prescription": { "type": "array" },
+        "worry": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "letter", "createdAt"]
+    },
+    "ChatHistory": {
+      "title": "ChatHistory",
+      "description": "교사의 1:1 상담실에서의 영역별 상담 대화 내역 백업",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "messages": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "messages", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "wishes/{wishId}": {
+      "schema": "Wish",
+      "description": "익명 소망 칠판 글 목록"
+    },
+    "letters/{letterId}": {
+      "schema": "Letter",
+      "description": "위로 우체통에 소중히 저장된 편지들"
+    },
+    "chats_history/{chatId}": {
+      "schema": "ChatHistory",
+      "description": "1:1 비밀 상담실의 교사 상담 기록"
+    }
+  }
+}
